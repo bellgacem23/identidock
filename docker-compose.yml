@@ -1,0 +1,19 @@
+version: "3.7"
+services:
+  identidock:
+    build: .
+    ports:
+      - "9090:9090"
+    networks:
+      - identinet
+  dnmonster:
+    image: amouat/dnmonster:1.0
+    networks:
+      - identinet
+  redis:
+    image: redis
+    networks:
+      - identinet 
+networks:
+  identinet:
+    driver: bridge
